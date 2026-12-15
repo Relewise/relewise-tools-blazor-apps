@@ -30,7 +30,7 @@ public class RequestTypeSearchTests
 
         for (int opening = 0; opening < 2; opening++)
         {
-            int previousFocusCalls = context.JSInterop.Invocations.Count(call => call.Identifier == "mudElementRef.focusFirst");
+            int previousFocusCalls = context.JSInterop.Invocations.Count(call => call.Identifier == "mudElementRef.focusInitial");
             await page.FindAll("button").Single(button => button.TextContent.Trim() == "Run request").ClickAsync(new());
             dialogs.WaitForAssertion(() =>
             {
@@ -38,7 +38,7 @@ public class RequestTypeSearchTests
                 Assert.AreEqual(DefaultFocus.FirstChild, focusTrap.Instance.DefaultFocus);
                 Assert.AreEqual(dialogs.Find("input").Id, focusTrap.FindAll("input, button").First().Id);
                 Assert.AreEqual(previousFocusCalls + 1,
-                    context.JSInterop.Invocations.Count(call => call.Identifier == "mudElementRef.focusFirst"));
+                    context.JSInterop.Invocations.Count(call => call.Identifier == "mudElementRef.focusInitial"));
             });
             await dialogs.FindAll("button").Single(button => button.TextContent.Trim() == "Cancel").ClickAsync(new());
             dialogs.WaitForAssertion(() => Assert.HasCount(0, dialogs.FindAll("[role=dialog]")));
